@@ -102,6 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               }
                             },
                             child: ContactTile(
+                              image: current.profilePath,
                               username: current.username,
                               phone: current.phone,
                             ),

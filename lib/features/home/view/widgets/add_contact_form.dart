@@ -1,12 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:list_app/common/style/input_decoration_stlye.dart';
 import 'package:list_app/common/widgets/default_text.dart';
 import 'package:list_app/features/home/model/contact_model.dart';
 import 'package:list_app/features/home/viewModel/contact_form_op.dart';
+import 'package:list_app/features/home/viewModel/hold_selected_image_path.dart';
 import 'package:list_app/utils/constants/colors.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 import 'package:list_app/utils/constants/text.dart';
+import 'package:list_app/utils/notifications/snack_bar.dart';
 import 'package:list_app/utils/validators/form_validators.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class AddContactForm extends StatefulWidget {
   const AddContactForm({super.key});
@@ -20,6 +26,10 @@ class _AddContactFormState extends State<AddContactForm> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
 
+  @override void initState() {
+    super.initState();
+    
+  }
   @override
   void dispose() {
     _usernameController.dispose();
@@ -51,6 +61,27 @@ class _AddContactFormState extends State<AddContactForm> {
               color: Colors.blueGrey,
             ),
             SizedBox(height: KSize.defaultSpacingMd),
+            ValueListenableBuilder(
+              valueListenable: HoldSelectedImagePath(),
+              builder: (context, value, child) {
+                return GestureDetector(
+                  onTap: () async => await ContactFormOp.imagePicker(context),
+                  child: CircleAvatar(
+                    radius: 40,
+                    backgroundColor: Colors.grey[300],
+                    backgroundImage: value != null
+                        ? FileImage(File(value))
+                        : null,
+                    child: value == null
+                        ? Icon(Icons.camera_alt, size: 30, color: Colors.grey[700])
+                        : null,
+                  ),
+                );
+              }
+            ),
+
+            SizedBox(height: KSize.defaultSpacingMd),
+
             Form(
               key: _formKey,
               child: Column(
@@ -62,7 +93,6 @@ class _AddContactFormState extends State<AddContactForm> {
                       KText.usernameHintText,
                       KText.usernameLableText,
                     ),
-
                     validator: (value) => KFormValidators.validateName(value),
                   ),
                   SizedBox(height: KSize.paddingMd),
@@ -84,6 +114,7 @@ class _AddContactFormState extends State<AddContactForm> {
                         contact: ContactModel(
                           phone: _phoneController.text.trim(),
                           username: _usernameController.text.trim(),
+                          profilePath: HoldSelectedImagePath().imagePath, // add image path here
                         ),
                         formState: _formKey,
                       ),

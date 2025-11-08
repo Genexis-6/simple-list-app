@@ -14,7 +14,7 @@ class ShowModalForm {
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: FractionallySizedBox(
-          heightFactor: 0.65, // adjust this to control modal height
+          heightFactor: 0.8, // adjust this to control modal height
           child: form,
         ),
       ),

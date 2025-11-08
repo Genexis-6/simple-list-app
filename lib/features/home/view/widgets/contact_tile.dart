@@ -1,11 +1,20 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:list_app/common/widgets/default_text.dart';
+import 'package:list_app/utils/constants/image_text.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 
 class ContactTile extends StatelessWidget {
-  const ContactTile({super.key, required this.username, required this.phone});
+  const ContactTile({
+    super.key,
+    required this.username,
+    required this.phone,
+    this.image,
+  });
 
   final String username, phone;
+  final String? image;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -26,7 +35,13 @@ class ContactTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(radius: 30, backgroundColor: Colors.white),
+          CircleAvatar(
+            radius: 30,
+            backgroundColor: Colors.white,
+            backgroundImage: image != null
+                ? FileImage(File(image!)) as ImageProvider
+                : AssetImage(KImageText.emptyImage),
+          ),
           const SizedBox(width: KSize.defaultSpacingMd),
           Column(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -37,7 +52,7 @@ class ContactTile extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 fontSize: KSize.headingSize,
               ),
-              const SizedBox(width: KSize.defaultSpacingSm),
+              const SizedBox(height: KSize.defaultSpacingSm),
               DefaultText(text: phone, color: Colors.grey),
             ],
           ),

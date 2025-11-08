@@ -11,7 +11,7 @@ class KText {
 
   static const editContactHeading = "Edit this Contact";
 
-
-// keysd
+  // keysd
   static const contactKey = "contacts";
+  static const edithButtonText = "Edith contact";
 }
