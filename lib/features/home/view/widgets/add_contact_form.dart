@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:list_app/common/style/input_decoration_stlye.dart';
+import 'package:list_app/common/widgets/default_text.dart';
+import 'package:list_app/utils/constants/colors.dart';
+import 'package:list_app/utils/constants/sizes.dart';
+import 'package:list_app/utils/constants/text.dart';
+import 'package:list_app/utils/validators/form_validators.dart';
+
+class AddContactForm extends StatefulWidget {
+  const AddContactForm({super.key});
+
+  @override
+  State<AddContactForm> createState() => _AddContactFormState();
+}
+
+class _AddContactFormState extends State<AddContactForm> {
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  void _submitForm() {
+    if (_formKey.currentState!.validate()) {
+      String username = _usernameController.text.trim();
+      String phone = _phoneController.text.trim();
+
+      print('Username: $username, Phone: $phone');
+
+      _formKey.currentState!.reset();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        decoration: BoxDecoration(
+          color: KColors.background,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(KSize.borderRaduisXXl),
+            topRight: Radius.circular(KSize.borderRaduisXXl),
+          ),
+        ),
+        padding: EdgeInsets.symmetric(
+          vertical: KSize.paddingMdX,
+          horizontal: KSize.paddingMd,
+        ),
+        child: Column(
+          children: [
+            DefaultText(
+              text:KText.addContactHeading,
+              fontWeight: FontWeight.w600,
+              fontSize: KSize.headingSize,
+              color: Colors.blueGrey,
+            ),
+            SizedBox(height: KSize.defaultSpacingMd),
+            Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextFormField(
+                    controller: _usernameController,
+                    decoration: DefaultInputDecorationStlye.inputDecoration(
+                      KText.usernameHintText,
+                      KText.usernameLableText,
+                    ),
+
+                    validator: (value) => KFormValidators.validateName(value),
+                  ),
+                  SizedBox(height: KSize.paddingMd),
+                  TextFormField(
+                    controller: _phoneController,
+                    keyboardType: TextInputType.phone,
+                    decoration: DefaultInputDecorationStlye.inputDecoration(
+                      KText.usernameHintText,
+                      KText.phonenumberLabelText,
+                    ),
+                    validator: (value) => KFormValidators.validatePhone(value)
+                  ),
+                  SizedBox(height: KSize.paddingMdX),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: _submitForm,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blueGrey[700],
+                        foregroundColor: Colors.white,
+                        padding: EdgeInsets.symmetric(
+                          vertical: KSize.paddingMdX,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            KSize.borderRaduisMd,
+                          ),
+                        ),
+                      ),
+                      child: DefaultText(
+                        text: KText.formButtonText,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
