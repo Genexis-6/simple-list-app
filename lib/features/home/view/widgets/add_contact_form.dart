@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:list_app/common/style/input_decoration_stlye.dart';
 import 'package:list_app/common/widgets/default_text.dart';
+import 'package:list_app/features/home/model/contact_model.dart';
+import 'package:list_app/features/home/viewModel/add_contact_form_op.dart';
 import 'package:list_app/utils/constants/colors.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 import 'package:list_app/utils/constants/text.dart';
@@ -25,17 +27,6 @@ class _AddContactFormState extends State<AddContactForm> {
     super.dispose();
   }
 
-  void _submitForm() {
-    if (_formKey.currentState!.validate()) {
-      String username = _usernameController.text.trim();
-      String phone = _phoneController.text.trim();
-
-      print('Username: $username, Phone: $phone');
-
-      _formKey.currentState!.reset();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -54,7 +45,7 @@ class _AddContactFormState extends State<AddContactForm> {
         child: Column(
           children: [
             DefaultText(
-              text:KText.addContactHeading,
+              text: KText.addContactHeading,
               fontWeight: FontWeight.w600,
               fontSize: KSize.headingSize,
               color: Colors.blueGrey,
@@ -79,16 +70,23 @@ class _AddContactFormState extends State<AddContactForm> {
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
                     decoration: DefaultInputDecorationStlye.inputDecoration(
-                      KText.usernameHintText,
+                      KText.phonenumberHintText,
                       KText.phonenumberLabelText,
                     ),
-                    validator: (value) => KFormValidators.validatePhone(value)
+                    validator: (value) => KFormValidators.validatePhone(value),
                   ),
                   SizedBox(height: KSize.paddingMdX),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: _submitForm,
+                      onPressed: () => AddContactFormOp.addContact(
+                        context,
+                        contact: ContactModel(
+                          phone: _phoneController.text.trim(),
+                          username: _usernameController.text.trim(),
+                        ),
+                        formState: _formKey,
+                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blueGrey[700],
                         foregroundColor: Colors.white,

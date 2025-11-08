@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:list_app/features/home/provider/contact_provider.dart';
 import 'package:list_app/features/home/view/screens/home_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -12,7 +13,7 @@ class ListApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => null,
+      create: (context) => ContactProvider(),
       child: MaterialApp(
         title: "List App",
         debugShowCheckedModeBanner: false,
