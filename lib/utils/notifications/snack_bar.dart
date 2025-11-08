@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:list_app/common/widgets/default_text.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 
 class KSnackBar {
@@ -11,20 +12,23 @@ class KSnackBar {
     IconData? icon,
   }) {
     final snackBar = SnackBar(
-      behavior: SnackBarBehavior.floating, 
+      behavior: SnackBarBehavior.floating,
       duration: duration,
       backgroundColor: backgroundColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KSize.borderRaduisMd)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(KSize.borderRaduisMd),
+      ),
       content: Row(
         children: [
           if (icon != null) ...[
             Icon(icon, color: textColor),
-            const SizedBox(width: 12),
+            const SizedBox(width: KSize.defaultSpacingSm),
           ],
           Expanded(
-            child: Text(
-              message,
-              style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
+            child: DefaultText(
+              text: message,
+              color: textColor,
+              fontWeight: FontWeight.w600
             ),
           ),
         ],

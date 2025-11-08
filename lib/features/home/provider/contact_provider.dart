@@ -18,4 +18,12 @@ class ContactProvider extends ChangeNotifier {
     KSnackBar.show(context, message: 'Contact removed');
     notifyListeners();
   }
+
+    void updateContact(ContactModel oldContact, ContactModel newContact) {
+    int index = _allContacts.indexOf(oldContact);
+    if (index != -1) {
+      _allContacts[index] = newContact;
+      notifyListeners();
+    }
+  }
 }

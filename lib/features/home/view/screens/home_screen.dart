@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:list_app/common/widgets/default_text.dart';
 import 'package:list_app/features/home/provider/contact_provider.dart';
 import 'package:list_app/features/home/view/widgets/add_contact_button.dart';
+import 'package:list_app/features/home/view/widgets/add_contact_form.dart';
 import 'package:list_app/features/home/view/widgets/contact_tile.dart';
 import 'package:list_app/features/home/view/widgets/dismisable_background.dart';
 import 'package:list_app/features/home/view/widgets/dismisable_secondary_background.dart';
+import 'package:list_app/features/home/view/widgets/edith_contact_form.dart';
 import 'package:list_app/features/home/view/widgets/phone_log_empty.dart';
 import 'package:list_app/features/home/viewModel/show_modal_form.dart';
 import 'package:list_app/utils/constants/colors.dart';
@@ -67,13 +69,25 @@ class HomeScreen extends StatelessWidget {
                           ),
                           child: Dismissible(
                             key: Key(index.toString()),
-                            // direction: DismissDirection
-                            //     .endToStart, // swipe from right to left
                             background: DismisableBackground(),
                             secondaryBackground:
                                 DismisableSecondaryBackground(),
-                            onDismissed: (direction) =>
-                                contact.removeContact(context, current),
+                            confirmDismiss: (DismissDirection direction) async {
+                              if (direction == DismissDirection.endToStart) {
+                                return true;
+                              } else {
+                                ShowModalForm.show(
+                                  context,
+                                  form: EdithContactForm(contact: current),
+                                );
+                                return false;
+                              }
+                            },
+                            onDismissed: (DismissDirection direction) {
+                              if (direction == DismissDirection.endToStart) {
+                                contact.removeContact(context, current);
+                              }
+                            },
                             child: ContactTile(
                               username: current.username,
                               phone: current.phone,
@@ -87,7 +101,7 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: AddContactButton(
-        operation: () => ShowModalForm.show(context),
+        operation: () => ShowModalForm.show(context, form: AddContactForm()),
       ),
     );
   }

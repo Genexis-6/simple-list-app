@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:list_app/features/home/view/widgets/add_contact_form.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 
 class ShowModalForm {
-  static void show(BuildContext context) {
+  static void show(BuildContext context, {required Widget form}) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true, // needed for keyboard
@@ -16,7 +15,7 @@ class ShowModalForm {
         ),
         child: FractionallySizedBox(
           heightFactor: 0.65, // adjust this to control modal height
-          child: AddContactForm(),
+          child: form,
         ),
       ),
     );

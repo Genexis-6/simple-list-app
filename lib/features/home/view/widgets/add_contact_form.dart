@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:list_app/common/style/input_decoration_stlye.dart';
 import 'package:list_app/common/widgets/default_text.dart';
 import 'package:list_app/features/home/model/contact_model.dart';
-import 'package:list_app/features/home/viewModel/add_contact_form_op.dart';
+import 'package:list_app/features/home/viewModel/contact_form_op.dart';
 import 'package:list_app/utils/constants/colors.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 import 'package:list_app/utils/constants/text.dart';
@@ -79,7 +79,7 @@ class _AddContactFormState extends State<AddContactForm> {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => AddContactFormOp.addContact(
+                      onPressed: () => ContactFormOp.addContact(
                         context,
                         contact: ContactModel(
                           phone: _phoneController.text.trim(),
