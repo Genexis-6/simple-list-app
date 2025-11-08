@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:list_app/features/home/provider/change_app_theme.dart';
 import 'package:list_app/features/home/provider/contact_provider.dart';
 import 'package:list_app/features/home/view/screens/home_screen.dart';
+import 'package:list_app/utils/constants/text.dart';
 import 'package:list_app/utils/storage/app_storage.dart';
 import 'package:list_app/utils/theme/theme.dart';
 import 'package:provider/provider.dart';
@@ -38,7 +39,7 @@ class ListApp extends StatelessWidget {
       ],
       child: Consumer<ChangeAppTheme>(
         builder: (context, theme, child) => MaterialApp(
-          title: "List App",
+          title: KText.appName,
           debugShowCheckedModeBanner: false,
           theme: theme.appThemeState ? KAppTheme.light : KAppTheme.dark,
           home: const HomeScreen(),

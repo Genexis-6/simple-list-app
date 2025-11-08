@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:list_app/common/style/input_decoration_stlye.dart';
+import 'package:list_app/common/widgets/default_button.dart';
 import 'package:list_app/common/widgets/default_text.dart';
 import 'package:list_app/features/home/model/contact_model.dart';
 import 'package:list_app/features/home/viewModel/contact_form_op.dart';
@@ -22,10 +23,11 @@ class _AddContactFormState extends State<AddContactForm> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
 
-  @override void initState() {
+  @override
+  void initState() {
     super.initState();
-    
   }
+
   @override
   void dispose() {
     _usernameController.dispose();
@@ -68,15 +70,19 @@ class _AddContactFormState extends State<AddContactForm> {
                           ? FileImage(File(value))
                           : null,
                       child: value == null
-                          ? Icon(Icons.camera_alt, size: 30, color: Colors.grey[700])
+                          ? Icon(
+                              Icons.camera_alt,
+                              size: 30,
+                              color: Colors.grey[700],
+                            )
                           : null,
                     ),
                   );
-                }
+                },
               ),
-          
+
               SizedBox(height: KSize.defaultSpacingMd),
-          
+
               Form(
                 key: _formKey,
                 child: Column(
@@ -98,35 +104,23 @@ class _AddContactFormState extends State<AddContactForm> {
                         KText.phonenumberHintText,
                         KText.phonenumberLabelText,
                       ),
-                      validator: (value) => KFormValidators.validatePhone(value),
+                      validator: (value) =>
+                          KFormValidators.validatePhone(value),
                     ),
                     SizedBox(height: KSize.paddingMdX),
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () => ContactFormOp.addContact(
+                      child: DefaultButton(
+                        text: KText.formButtonText,
+                        operation: () => ContactFormOp.addContact(
                           context,
                           contact: ContactModel(
                             phone: _phoneController.text.trim(),
                             username: _usernameController.text.trim(),
-                            profilePath: HoldSelectedImagePath().imagePath, // add image path here
+                            profilePath: HoldSelectedImagePath()
+                                .imagePath, // add image path here
                           ),
                           formState: _formKey,
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          padding: EdgeInsets.symmetric(
-                            vertical: KSize.paddingMdX,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              KSize.borderRaduisMd,
-                            ),
-                          ),
-                        ),
-                        child: DefaultText(
-                          text: KText.formButtonText,
-                          fontWeight: FontWeight.w600,
-                         
                         ),
                       ),
                     ),

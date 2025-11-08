@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:list_app/common/style/input_decoration_stlye.dart';
+import 'package:list_app/common/widgets/default_button.dart';
 import 'package:list_app/common/widgets/default_text.dart';
 import 'package:list_app/features/home/model/contact_model.dart';
 import 'package:list_app/features/home/viewModel/contact_form_op.dart';
 import 'package:list_app/features/home/viewModel/hold_selected_image_path.dart';
-import 'package:list_app/utils/constants/colors.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 import 'package:list_app/utils/constants/text.dart';
 import 'package:list_app/utils/validators/form_validators.dart';
@@ -59,7 +59,6 @@ class _EdithContactFormState extends State<EdithContactForm> {
                 text: KText.editContactHeading,
                 fontWeight: FontWeight.w600,
                 fontSize: KSize.headingSize,
-              
               ),
               SizedBox(height: KSize.defaultSpacingMd),
               ValueListenableBuilder(
@@ -84,7 +83,7 @@ class _EdithContactFormState extends State<EdithContactForm> {
                   );
                 },
               ),
-          
+
               SizedBox(height: KSize.defaultSpacingMd),
               Form(
                 key: _formKey,
@@ -97,7 +96,7 @@ class _EdithContactFormState extends State<EdithContactForm> {
                         KText.usernameHintText,
                         KText.usernameLableText,
                       ),
-          
+
                       validator: (value) => KFormValidators.validateName(value),
                     ),
                     SizedBox(height: KSize.paddingMd),
@@ -108,36 +107,26 @@ class _EdithContactFormState extends State<EdithContactForm> {
                         KText.phonenumberHintText,
                         KText.phonenumberLabelText,
                       ),
-                      validator: (value) => KFormValidators.validatePhone(value),
+                      validator: (value) =>
+                          KFormValidators.validatePhone(value),
                     ),
                     SizedBox(height: KSize.paddingMdX),
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () => ContactFormOp.editContact(
-                          context,
-                          oldContact: widget.contact,
-                          newContact: ContactModel(
-                            profilePath: HoldSelectedImagePath().imagePath,
-                            phone: _phoneController.text.trim(),
-                            username: _usernameController.text.trim(),
-                          ),
-                          formState: _formKey,
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          padding: EdgeInsets.symmetric(
-                            vertical: KSize.paddingMdX,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              KSize.borderRaduisMd,
+                      child: DefaultButton(
+                        text: KText.edithButtonText,
+                        operation: () {
+                          ContactFormOp.editContact(
+                            context,
+                            oldContact: widget.contact,
+                            newContact: ContactModel(
+                              profilePath: HoldSelectedImagePath().imagePath,
+                              phone: _phoneController.text.trim(),
+                              username: _usernameController.text.trim(),
                             ),
-                          ),
-                        ),
-                        child: DefaultText(
-                          text: KText.edithButtonText,
-                          fontWeight: FontWeight.w600,
-                        ),
+                            formState: _formKey,
+                          );
+                        },
                       ),
                     ),
                   ],

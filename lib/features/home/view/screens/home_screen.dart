@@ -10,7 +10,6 @@ import 'package:list_app/features/home/view/widgets/dismisable_secondary_backgro
 import 'package:list_app/features/home/view/widgets/edith_contact_form.dart';
 import 'package:list_app/features/home/view/widgets/phone_log_empty.dart';
 import 'package:list_app/features/home/viewModel/show_modal_form.dart';
-import 'package:list_app/utils/constants/colors.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 import 'package:list_app/utils/constants/text.dart';
 import 'package:provider/provider.dart';
@@ -36,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Consumer<ChangeAppTheme>(
       builder: (context, theme, child) => Scaffold(
         resizeToAvoidBottomInset: true,
-      
+
         appBar: AppBar(
           centerTitle: true,
           toolbarHeight: KSize.appBarHieght,
@@ -53,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: Theme.of(context).colorScheme.primary,
                 size: KSize.iconMd,
               ),
-            )
+            ),
           ],
         ),
         body: SafeArea(
@@ -83,23 +82,31 @@ class _HomeScreenState extends State<HomeScreen> {
                               background: DismisableBackground(),
                               secondaryBackground:
                                   DismisableSecondaryBackground(),
-                              confirmDismiss: (DismissDirection direction) async {
-                                if (direction == DismissDirection.endToStart) {
-                                  return true;
-                                } else {
-                                  ShowModalForm.show(
-                                    context,
-                                    form: EdithContactForm(contact: current),
-                                  );
-                                  return false;
-                                }
-                              },
+                              confirmDismiss:
+                                  (DismissDirection direction) async {
+                                    if (direction ==
+                                        DismissDirection.endToStart) {
+                                      return true;
+                                    } else {
+                                      ShowModalForm.show(
+                                        context,
+                                        form: EdithContactForm(
+                                          contact: current,
+                                        ),
+                                      );
+                                      return false;
+                                    }
+                                  },
                               onDismissed: (DismissDirection direction) {
                                 if (direction == DismissDirection.endToStart) {
                                   contact.removeContact(context, current);
                                 }
                               },
                               child: ContactTile(
+                                operation: () => ShowModalForm.show(
+                                  context,
+                                  form: EdithContactForm(contact: current),
+                                ),
                                 image: current.profilePath,
                                 username: current.username,
                                 phone: current.phone,
