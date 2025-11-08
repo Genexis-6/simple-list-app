@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:list_app/features/home/provider/contact_provider.dart';
 import 'package:list_app/features/home/view/screens/home_screen.dart';
+import 'package:list_app/utils/storage/app_storage.dart';
 import 'package:provider/provider.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await AppStorage.init();
   runApp(const ListApp());
 }
 

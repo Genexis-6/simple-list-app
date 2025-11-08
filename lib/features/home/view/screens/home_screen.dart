@@ -14,8 +14,21 @@ import 'package:list_app/utils/constants/sizes.dart';
 import 'package:list_app/utils/constants/text.dart';
 import 'package:provider/provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await context.read<ContactProvider>().loadFromStorage();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -9,6 +9,9 @@ class KText {
   static const phonenumberLabelText = 'Enter phone number';
   static const formButtonText = 'Add Contact';
 
-
   static const editContactHeading = "Edit this Contact";
+
+
+// keysd
+  static const contactKey = "contacts";
 }
