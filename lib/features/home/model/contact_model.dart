@@ -1,7 +1,7 @@
 class ContactModel {
   String username;
   String phone;
-  String? profilePath; // optional file path to profile image
+  String? profilePath; 
 
   ContactModel({
     required this.username,

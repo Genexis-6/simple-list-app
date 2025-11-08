@@ -1,3 +1,4 @@
+// lib/features/home/view/widgets/contact_tile.dart
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:list_app/common/widgets/default_text.dart';
@@ -17,46 +18,51 @@ class ContactTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.grey[100],
+
+
+    return Card(
+      elevation: 1,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(KSize.borderRaduisMd),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(50),
-            blurRadius: 0.5,
-            offset: Offset(0, 1),
-          ),
-        ],
       ),
-      padding: EdgeInsets.symmetric(
-        vertical: KSize.paddingMdX,
-        horizontal: KSize.paddingMd,
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 30,
-            backgroundColor: Colors.white,
-            backgroundImage: image != null
-                ? FileImage(File(image!)) as ImageProvider
-                : AssetImage(KImageText.emptyImage),
-          ),
-          const SizedBox(width: KSize.defaultSpacingMd),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DefaultText(
-                text: username,
-                fontWeight: FontWeight.w600,
-                fontSize: KSize.headingSize,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: KSize.paddingMdX,
+          horizontal: KSize.paddingMd,
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 30,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              backgroundImage: image != null
+                  ? FileImage(File(image!)) as ImageProvider
+                  : AssetImage(KImageText.emptyImage),
+            ),
+            const SizedBox(width: KSize.defaultSpacingMd),
+
+            // NAME & PHONE
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DefaultText(
+                    text: username,
+                    fontWeight: FontWeight.w600,
+                    fontSize: KSize.headingSize,
+                    // color: colorScheme.onSurface,
+                  ),
+                  const SizedBox(height: KSize.defaultSpacingSm),
+                  DefaultText(
+                    text: phone,
+                    // color: colorScheme.onSurface.withOpacity(0.7),
+                    fontSize: 14,
+                  ),
+                ],
               ),
-              const SizedBox(height: KSize.defaultSpacingSm),
-              DefaultText(text: phone, color: Colors.grey),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

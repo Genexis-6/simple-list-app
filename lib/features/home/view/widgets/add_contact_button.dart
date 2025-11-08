@@ -11,8 +11,6 @@ class AddContactButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: operation,
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.blueGrey,
-        foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(KSize.borderRaduisMd),
         ),

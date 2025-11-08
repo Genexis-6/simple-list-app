@@ -42,7 +42,6 @@ class _AddContactFormState extends State<AddContactForm> {
     return SafeArea(
       child: Container(
         decoration: BoxDecoration(
-          color: KColors.background,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(KSize.borderRaduisXXl),
             topRight: Radius.circular(KSize.borderRaduisXXl),
@@ -58,7 +57,6 @@ class _AddContactFormState extends State<AddContactForm> {
               text: KText.addContactHeading,
               fontWeight: FontWeight.w600,
               fontSize: KSize.headingSize,
-              color: Colors.blueGrey,
             ),
             SizedBox(height: KSize.defaultSpacingMd),
             ValueListenableBuilder(
@@ -133,7 +131,7 @@ class _AddContactFormState extends State<AddContactForm> {
                       child: DefaultText(
                         text: KText.formButtonText,
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                       
                       ),
                     ),
                   ),

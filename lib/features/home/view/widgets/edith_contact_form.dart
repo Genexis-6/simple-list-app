@@ -43,7 +43,6 @@ class _EdithContactFormState extends State<EdithContactForm> {
     return SafeArea(
       child: Container(
         decoration: BoxDecoration(
-          color: KColors.background,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(KSize.borderRaduisXXl),
             topRight: Radius.circular(KSize.borderRaduisXXl),
@@ -59,7 +58,7 @@ class _EdithContactFormState extends State<EdithContactForm> {
               text: KText.editContactHeading,
               fontWeight: FontWeight.w600,
               fontSize: KSize.headingSize,
-              color: Colors.blueGrey,
+            
             ),
             SizedBox(height: KSize.defaultSpacingMd),
             ValueListenableBuilder(
@@ -139,7 +138,6 @@ class _EdithContactFormState extends State<EdithContactForm> {
                       child: DefaultText(
                         text: KText.edithButtonText,
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
                       ),
                     ),
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:list_app/common/widgets/default_text.dart';
+import 'package:list_app/utils/constants/colors.dart';
 import 'package:list_app/utils/constants/sizes.dart';
 
 class DismisableBackground extends StatelessWidget {
@@ -11,23 +12,16 @@ class DismisableBackground extends StatelessWidget {
       alignment: Alignment.centerLeft,
       padding: EdgeInsets.only(left: KSize.paddingMd),
       decoration: BoxDecoration(
-        color: Colors.blueGrey[400],
+        color: Theme.of(context).colorScheme.primary,
         borderRadius: BorderRadius.circular(KSize.borderRaduisMd),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(100),
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         children: [
-          Icon(Icons.edit_sharp, color: Colors.white),
+          Icon(Icons.edit_sharp, color: KColors.white,),
           SizedBox(width: KSize.paddingMd),
           DefaultText(
-            text: 'Edith',
-            color: Colors.white,
+            text: 'Edit ',
+            color: KColors.white,
             fontWeight: FontWeight.w600,
           ),
         ],

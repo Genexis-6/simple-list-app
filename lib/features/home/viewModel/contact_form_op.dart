@@ -35,7 +35,6 @@ class ContactFormOp {
     }
   }
 
-  // Function to pick image from gallery
   static Future<void> imagePicker(BuildContext context) async {
     // Request permissions
     final status = await requestPermissions();

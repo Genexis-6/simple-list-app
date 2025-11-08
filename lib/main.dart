@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:list_app/features/home/provider/change_app_theme.dart';
 import 'package:list_app/features/home/provider/contact_provider.dart';
 import 'package:list_app/features/home/view/screens/home_screen.dart';
 import 'package:list_app/utils/storage/app_storage.dart';
+import 'package:list_app/utils/theme/theme.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
@@ -20,12 +22,20 @@ class ListApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => ContactProvider(),
-      child: MaterialApp(
-        title: "List App",
-        debugShowCheckedModeBanner: false,
-        home: HomeScreen(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => ContactProvider()..loadFromStorage(),
+        ),
+        ChangeNotifierProvider(create: (_) => ChangeAppTheme()),
+      ],
+      child: Consumer<ChangeAppTheme>(
+        builder: (context, theme, child) => MaterialApp(
+          title: "List App",
+          debugShowCheckedModeBanner: false,
+          theme: theme.appThemeState ? KAppTheme.light : KAppTheme.dark,
+          home: const HomeScreen(),
+        ),
       ),
     );
   }

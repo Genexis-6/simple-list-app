@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class DefaultText extends StatelessWidget {
   final String text;
-  final Color color;
+  final Color? color;
   final double fontSize;
   final FontWeight fontWeight;
   final TextAlign textAlign;
@@ -13,7 +13,7 @@ class DefaultText extends StatelessWidget {
   const DefaultText({
     super.key,
     required this.text,
-    this.color = Colors.black,
+    this.color,
     this.fontSize = 16,
     this.fontWeight = FontWeight.normal,
     this.textAlign = TextAlign.start,
