@@ -5,6 +5,8 @@ class KSize {
   // icon size
   static const double iconMd = 30;
 
+  static const double defaultTextSize = 16;
+
   // padding size
   static const double paddingMd = 10;
   static const double paddingMdX = 20;

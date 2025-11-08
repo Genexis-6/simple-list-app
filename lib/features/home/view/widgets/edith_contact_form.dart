@@ -52,99 +52,99 @@ class _EdithContactFormState extends State<EdithContactForm> {
           vertical: KSize.paddingMdX,
           horizontal: KSize.paddingMd,
         ),
-        child: Column(
-          children: [
-            DefaultText(
-              text: KText.editContactHeading,
-              fontWeight: FontWeight.w600,
-              fontSize: KSize.headingSize,
-            
-            ),
-            SizedBox(height: KSize.defaultSpacingMd),
-            ValueListenableBuilder(
-              valueListenable: HoldSelectedImagePath(),
-              builder: (context, value, child) {
-                return GestureDetector(
-                  onTap: () async => await ContactFormOp.imagePicker(context),
-                  child: CircleAvatar(
-                    radius: 40,
-                    backgroundColor: Colors.grey[300],
-                    backgroundImage: value != null
-                        ? FileImage(File(value))
-                        : null,
-                    child: value == null
-                        ? Icon(
-                            Icons.camera_alt,
-                            size: 30,
-                            color: Colors.grey[700],
-                          )
-                        : null,
-                  ),
-                );
-              },
-            ),
-
-            SizedBox(height: KSize.defaultSpacingMd),
-            Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextFormField(
-                    controller: _usernameController,
-                    decoration: DefaultInputDecorationStlye.inputDecoration(
-                      KText.usernameHintText,
-                      KText.usernameLableText,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              DefaultText(
+                text: KText.editContactHeading,
+                fontWeight: FontWeight.w600,
+                fontSize: KSize.headingSize,
+              
+              ),
+              SizedBox(height: KSize.defaultSpacingMd),
+              ValueListenableBuilder(
+                valueListenable: HoldSelectedImagePath(),
+                builder: (context, value, child) {
+                  return GestureDetector(
+                    onTap: () async => await ContactFormOp.imagePicker(context),
+                    child: CircleAvatar(
+                      radius: 40,
+                      backgroundColor: Colors.grey[300],
+                      backgroundImage: value != null
+                          ? FileImage(File(value))
+                          : null,
+                      child: value == null
+                          ? Icon(
+                              Icons.camera_alt,
+                              size: 30,
+                              color: Colors.grey[700],
+                            )
+                          : null,
                     ),
-
-                    validator: (value) => KFormValidators.validateName(value),
-                  ),
-                  SizedBox(height: KSize.paddingMd),
-                  TextFormField(
-                    controller: _phoneController,
-                    keyboardType: TextInputType.phone,
-                    decoration: DefaultInputDecorationStlye.inputDecoration(
-                      KText.phonenumberHintText,
-                      KText.phonenumberLabelText,
-                    ),
-                    validator: (value) => KFormValidators.validatePhone(value),
-                  ),
-                  SizedBox(height: KSize.paddingMdX),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () => ContactFormOp.editContact(
-                        context,
-                        oldContact: widget.contact,
-                        newContact: ContactModel(
-                          profilePath: HoldSelectedImagePath().imagePath,
-                          phone: _phoneController.text.trim(),
-                          username: _usernameController.text.trim(),
-                        ),
-                        formState: _formKey,
+                  );
+                },
+              ),
+          
+              SizedBox(height: KSize.defaultSpacingMd),
+              Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextFormField(
+                      controller: _usernameController,
+                      decoration: DefaultInputDecorationStlye.inputDecoration(
+                        KText.usernameHintText,
+                        KText.usernameLableText,
                       ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueGrey[700],
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.symmetric(
-                          vertical: KSize.paddingMdX,
+          
+                      validator: (value) => KFormValidators.validateName(value),
+                    ),
+                    SizedBox(height: KSize.paddingMd),
+                    TextFormField(
+                      controller: _phoneController,
+                      keyboardType: TextInputType.phone,
+                      decoration: DefaultInputDecorationStlye.inputDecoration(
+                        KText.phonenumberHintText,
+                        KText.phonenumberLabelText,
+                      ),
+                      validator: (value) => KFormValidators.validatePhone(value),
+                    ),
+                    SizedBox(height: KSize.paddingMdX),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () => ContactFormOp.editContact(
+                          context,
+                          oldContact: widget.contact,
+                          newContact: ContactModel(
+                            profilePath: HoldSelectedImagePath().imagePath,
+                            phone: _phoneController.text.trim(),
+                            username: _usernameController.text.trim(),
+                          ),
+                          formState: _formKey,
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            KSize.borderRaduisMd,
+                        style: ElevatedButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            vertical: KSize.paddingMdX,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              KSize.borderRaduisMd,
+                            ),
                           ),
                         ),
-                      ),
-                      child: DefaultText(
-                        text: KText.edithButtonText,
-                        fontWeight: FontWeight.w600,
+                        child: DefaultText(
+                          text: KText.edithButtonText,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

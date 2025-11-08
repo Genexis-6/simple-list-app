@@ -6,6 +6,7 @@ import 'package:list_app/features/home/view/screens/home_screen.dart';
 import 'package:list_app/utils/storage/app_storage.dart';
 import 'package:list_app/utils/theme/theme.dart';
 import 'package:provider/provider.dart';
+import 'package:device_preview/device_preview.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,7 +15,13 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  runApp(const ListApp());
+  runApp(
+    DevicePreview(
+      enabled: true,
+      tools: const [...DevicePreview.defaultTools],
+      builder: (context) => const ListApp(),
+    ),
+  );
 }
 
 class ListApp extends StatelessWidget {
