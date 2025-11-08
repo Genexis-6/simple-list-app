@@ -36,7 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.3
   provider: ^6.1.5+1
-  flutter_native_splash: ^2.4.7
+  google_fonts: ^6.3.2
 
 dev_dependencies:
   flutter_test:
@@ -90,13 +90,3 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
-flutter_native_splash:
-  color: "#ffffff"              # Background color (use hex)
-  image: assets/images/splash.png  # Splash image path
-  branding: assets/logo/logo.png  # Optional branding image
-  android: true
-  ios: true
-  web: false                    # Set to true if you want a web splash screen too
-  android_gravity: center
-  ios_content_mode: scaleAspectFill
-  fullscreen: true
