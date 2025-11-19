@@ -78,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               bottom: KSize.paddingMd,
                             ),
                             child: Dismissible(
-                              key: Key(index.toString()),
+                              key: ValueKey(current.phone),
                               background: DismisableBackground(),
                               secondaryBackground:
                                   DismisableSecondaryBackground(),
